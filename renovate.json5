@@ -14,10 +14,34 @@
   internalChecksFilter: 'strict',
   enabledManagers: [
     'github-actions',
-    'custom.regex',
+    'dockerfile',
   ],
 
   packageRules: [
+    {
+      // ===========================================================================
+      // Docker Repository - Alpine
+      // ===========================================================================  
+      description: 'Alpine base image updates',
+      matchDatasources: [
+        'docker',
+      ],
+      matchPackageNames: [
+        'alpine',
+      ],
+      versioning: 'docker',
+      rangeStrategy: 'pin',
+      pinDigests: true,
+      labels: [
+        'dependencies',
+        'docker',
+      ],
+      draftPR: true,
+      additionalBranchPrefix: 'docker/',
+      branchTopic: '{{depNameSanitized}}-{{#if newVersion}}{{newVersion}}{{else}}{{currentValue}}-{{newDigest}}{{/if}}',
+      commitMessageTopic: '{{depName}}',
+      commitMessageExtra: '{{#if newVersion}}from {{currentVersion}} to {{newVersion}}{{else}}{{newValue}} from {{currentDigestShort}} to {{newDigestShort}}{{/if}}',
+    },
     {
       // ===========================================================================
       // GitHub Actions
