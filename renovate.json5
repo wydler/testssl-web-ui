@@ -14,7 +14,7 @@
   internalChecksFilter: 'strict',
   enabledManagers: [
     'github-actions',
-    'custom.regex',
+    'dockerfile',
   ],
 
   packageRules: [
